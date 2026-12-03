@@ -1,0 +1,11 @@
+# Original DHLI homepage matching
+
+The user requested the original https://dhli.in/ homepage design. This supersedes the earlier custom homepage layout. Other pages, including the approved management cards, retain their existing layout.
+
+Browser review: desktop at 1440px and phone at 390px; inspected the full page, text hierarchy, measured section dimensions, colors, original images and the public Montserrat font. The original desktop header occupies 210px before a 750px slideshow. Five shortcuts overlap its lower edge. Following sections: blue three-column feature strip; pale-blue welcome/doctor split; six services on a gray-green field; hospital overview with accreditation badges and eight counters; photographic excellence carousel; two-column technology/highlight feature; patient stories and videos; international support on a globe/stethoscope background; news carousel; blue four-column footer.
+
+Implementation: isolated homepage template and CSS, local source assets, native horizontal scrolling with small vanilla-JS carousel controls, CSS slideshow with a pause control and reduced-motion support. Keep all existing local route destinations. Reproduce the original navigation labels and homepage footer while maintaining useful phone layouts. Retain source-rendered headings and styles instead of the previous interpretation.
+
+The source references several fonts at unrelated localhost URLs. Automatic browser approval rejected a broad asset export because of those references. A narrower export restricted to https://dhli.in succeeded; no unrelated localhost fonts or services were accessed. Source Poppins/Roboto declarations with broken URLs fall back to Arial/sans-serif in the reviewed rendering; the working public Montserrat file is copied locally.
+
+Original counters and dated promotional graphics are source-site content, not independently verified measurements or newly offered promotions. Source patient video links remain external and load only when chosen. Newsletter and translation services require a real integration; retain honest contact pathways rather than report a simulated subscription or translation. Record actual implementation and verification results below after completion.
