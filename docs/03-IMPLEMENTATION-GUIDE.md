@@ -2,6 +2,33 @@
 
 Delivered 25 November 2026. Read 01-SOURCE-AUDIT.md for the source evidence and 02-BUILD-SPECIFICATION.md for the specification saved before implementation.
 
+## Patient experience update: 3 December 2026
+
+The existing visual design is retained. Shared interactions now provide tolerant doctor search, persistent directory filters, contextual appointment planning, compatible doctor choices, inline field errors, editable request reviews, and accurate WhatsApp instructions with a fallback link. Phone navigation scrolls vertically within the available screen and returns focus on keyboard dismissal. Section destinations clear the sticky header, and floating contact controls are hidden on the appointment/contact pages so they do not cover fields.
+
+Appointment links accept `?doctor=<doctor-slug>` or `?speciality=<specialty-slug>` before `#appointment-planner`. Slugs must match the existing content. A valid doctor selects that doctor's specialty even if a conflicting specialty was supplied. Unknown values are ignored. Specialties with no listed profile keep the doctor preference disabled and offer help from the hospital. The directory's `q` and `dept` parameters preserve only its search state; patient form values never enter site URLs or browser storage.
+
+Domestic booking cards accept a 10-digit Indian mobile with an optional `+91`, `91`, or `0` prefix and formatting spaces. International booking cards and the contact/appointment planners accept 7-15 phone digits with optional leading `+`, spaces, parentheses and hyphens. Dates use the hospital's India calendar, including a fresh minimum date on submission. Review text is created with text nodes, and WhatsApp message content is URL-encoded. Editing a field invalidates the previous review or handoff link.
+
+Run the preview in one terminal:
+
+```powershell
+node scripts/serve.mjs
+```
+
+Then run the integrity checks and browser regressions in another:
+
+```powershell
+node scripts/check.mjs
+node scripts/check-ux.mjs "C:\path\to\browser-tools\package.json"
+```
+
+The second argument is the package.json of an **existing installation containing Playwright**. This session reused the installed browser-driver tooling; no package or runtime dependency was added to the site. Run `node scripts/build.mjs` before checks after editing shared templates. To capture the unchanged baseline before a later pass, append `--baseline` to the browser-check command. Screenshots are written to ignored `.tmp/ux/`.
+
+The static checks cover all 61 HTML files, query-bearing local links, unique IDs, image metadata, local-only patient forms and asset budgets. Current budgets are CSS below 56 KiB and browser JavaScript below 11,000 bytes. The reference-style hover disclosure extension adds a small amount of event handling to the previous 10,000-byte budget; no library or additional runtime script was added. The browser checks cover all five doctor-to-planner routes, tolerant search and return navigation, unknown/conflicting context, field errors and name correction, safe editable reviews, blocked popups, past dates and midnight in India, international contact formats, small-screen menu reachability, touch navigation and JavaScript-disabled contact paths. No WhatsApp message is sent by these tests.
+
+Motion is limited to menu/disclosure/request feedback and the existing counters. Reduced motion is respected. The normal/reduced capture evidence under `.tmp/ux/motion/` uses paused animation keyframes in touch-emulated Chromium to inspect states; it is not a frame-rate measurement. Earlier delivery measurements below are historical and are superseded by this update's verification report.
+
 ## What was built
 
 60 generated HTML pages plus a custom 404 page. The site includes a homepage, all 13 specialties, five doctor profiles, two doctor-directory entry points, seven health packages, hospital and management information, patient guidance, international services, appointment/contact planners, eight hospital-service detail pages, news introductions and source media archive pathways.
